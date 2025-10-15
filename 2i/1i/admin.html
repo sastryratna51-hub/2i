@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Designz Scope</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="admin-header">
+        <div class="admin-header-content">
+            <div class="logo">
+                <i class="fas fa-building"></i>
+                <h1>Designz Scope Admin Panel</h1>
+            </div>
+            <div class="admin-actions">
+                <button onclick="viewMainWebsite()" class="btn-secondary">
+                    <i class="fas fa-external-link-alt"></i> View Website
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <nav class="admin-sidebar">
+            <ul>
+                <li><a href="#" onclick="showSection('dashboard')" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="#" onclick="showSection('banners')"><i class="fas fa-images"></i> Banner Management</a></li>
+                <li><a href="#" onclick="showSection('services')"><i class="fas fa-cogs"></i> Services Management</a></li>
+                <li><a href="#" onclick="showSection('gallery')"><i class="fas fa-camera"></i> Gallery Management</a></li>
+                <li><a href="#" onclick="showSection('staff')"><i class="fas fa-users"></i> Staff Management</a></li>
+                <li><a href="#" onclick="showSection('tenders')"><i class="fas fa-file-contract"></i> Tenders Management</a></li>
+            </ul>
+        </nav>
+
+        <!-- Content -->
+        <main class="admin-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="admin-section active">
+                <h2>Dashboard</h2>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-images"></i>
+                        <div class="stat-info">
+                            <h3 id="bannerCount">0</h3>
+                            <p>Banners</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-cogs"></i>
+                        <div class="stat-info">
+                            <h3 id="serviceCount">0</h3>
+                            <p>Services</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-camera"></i>
+                        <div class="stat-info">
+                            <h3 id="galleryCount">0</h3>
+                            <p>Gallery Items</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <div class="stat-info">
+                            <h3 id="staffCount">0</h3>
+                            <p>Staff Members</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-file-contract"></i>
+                        <div class="stat-info">
+                            <h3 id="tenderCount">0</h3>
+                            <p>Active Tenders</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Banner Management Section -->
+            <section id="banners" class="admin-section">
+                <div class="section-header">
+                    <h2>Banner Management</h2>
+                    <button class="btn-primary" onclick="openBannerModal()">
+                        <i class="fas fa-plus"></i> Add Banner
+                    </button>
+                </div>
+                <div class="banners-grid" id="adminBannersGrid">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Services Management Section -->
+            <section id="services" class="admin-section">
+                <div class="section-header">
+                    <h2>Services Management</h2>
+                    <button class="btn-primary" onclick="openServiceModal()">
+                        <i class="fas fa-plus"></i> Add Service
+                    </button>
+                </div>
+                <div class="services-grid" id="adminServicesGrid">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Gallery Management Section -->
+            <section id="gallery" class="admin-section">
+                <div class="section-header">
+                    <h2>Gallery Management</h2>
+                    <button class="btn-primary" onclick="openGalleryModal()">
+                        <i class="fas fa-plus"></i> Add Gallery Item
+                    </button>
+                </div>
+                <div class="gallery-grid" id="adminGalleryGrid">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Staff Management Section -->
+            <section id="staff" class="admin-section">
+                <div class="section-header">
+                    <h2>Staff Management</h2>
+                    <button class="btn-primary" onclick="openStaffModal()">
+                        <i class="fas fa-plus"></i> Add Staff Member
+                    </button>
+                </div>
+                <div class="staff-grid" id="adminStaffGrid">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Tenders Management Section -->
+            <section id="tenders" class="admin-section">
+                <div class="section-header">
+                    <h2>Tenders Management</h2>
+                    <button class="btn-primary" onclick="openTenderModal()">
+                        <i class="fas fa-plus"></i> Add Tender
+                    </button>
+                </div>
+                <div class="tenders-list" id="adminTendersList">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+                <div class="pagination" id="adminTendersPagination">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Banner Modal -->
+    <div id="bannerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="bannerModalTitle">Add Banner</h3>
+                <span class="close" onclick="closeBannerModal()">&times;</span>
+            </div>
+            <form id="bannerForm" action="upload.php" method="POST" enctype="multipart/form-data">
+                <!-- form fields -->
+                <div class="form-group">
+                    <label for="bannerImage">Banner Image</label>
+                    <input type="file" id="bannerImage" name="file" accept="image/*" required>
+                    <div class="image-preview" id="bannerImagePreview"></div>
+                </div>
+                <div class="form-group">
+                    <label for="bannerTitle">Title</label>
+                    <input type="text" id="bannerTitle" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="bannerDescription">Description</label>
+                    <textarea id="bannerDescription" name="description" rows="4" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" onclick="closeBannerModal()" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Banner</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Service Modal -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="serviceModalTitle">Add Service</h3>
+                <span class="close" onclick="closeServiceModal()">&times;</span>
+            </div>
+            <form id="serviceForm">
+                <div class="form-group">
+                    <label for="serviceTitle">Title</label>
+                    <input type="text" id="serviceTitle" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="serviceIcon">Icon Class (FontAwesome)</label>
+                    <input type="text" id="serviceIcon" name="icon" placeholder="e.g., fas fa-cogs" required>
+                </div>
+                <div class="form-group">
+                    <label for="serviceDescription">Description</label>
+                    <textarea id="serviceDescription" name="description" rows="4" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" onclick="closeServiceModal()" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Service</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Gallery Modal -->
+    <div id="galleryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="galleryModalTitle">Add Gallery Item</h3>
+                <span class="close" onclick="closeGalleryModal()">&times;</span>
+            </div>
+            <form id="galleryForm">
+                <div class="form-group">
+                    <label for="galleryImage">Gallery Image</label>
+                    <input type="file" id="galleryImage" name="file" accept="image/*" required>
+                    <div class="image-preview" id="galleryImagePreview"></div>
+                </div>
+                <div class="form-group">
+                    <label for="galleryTitle">Title</label>
+                    <input type="text" id="galleryTitle" name="title" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" onclick="closeGalleryModal()" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Gallery Item</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Staff Modal -->
+    <div id="staffModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="staffModalTitle">Add Staff Member</h3>
+                <span class="close" onclick="closeStaffModal()">&times;</span>
+            </div>
+            <form id="staffForm">
+                <div class="form-group">
+                    <label for="staffName">Name</label>
+                    <input type="text" id="staffName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="staffDesignation">Designation</label>
+                    <input type="text" id="staffDesignation" name="designation" required>
+                </div>
+                <div class="form-group">
+                    <label for="staffImage">Staff Image</label>
+                    <input type="file" id="staffImage" name="file" accept="image/*" required>
+                    <div class="image-preview" id="staffImagePreview"></div>
+                </div>
+                <div class="form-group">
+                    <label for="staffDescription">Description</label>
+                    <textarea id="staffDescription" name="description" rows="4" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" onclick="closeStaffModal()" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Staff Member</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tender Modal -->
+    <div id="tenderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="tenderModalTitle">Add Tender</h3>
+                <span class="close" onclick="closeTenderModal()">&times;</span>
+            </div>
+            <form id="tenderForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tenderHeading">Tender Heading</label>
+                        <input type="text" id="tenderHeading" name="heading" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tenderLocation">Location</label>
+                        <input type="text" id="tenderLocation" name="location" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tenderType">Type</label>
+                        <input type="text" id="tenderType" name="type" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tenderValue">Estimated Value</label>
+                        <input type="text" id="tenderValue" name="value" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tenderOpeningDate">Opening Date</label>
+                        <input type="date" id="tenderOpeningDate" name="openingDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tenderOpeningTime">Opening Time</label>
+                        <input type="time" id="tenderOpeningTime" name="openingTime" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tenderClosingDate">Closing Date</label>
+                        <input type="date" id="tenderClosingDate" name="closingDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tenderClosingTime">Closing Time</label>
+                        <input type="time" id="tenderClosingTime" name="closingTime" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tenderStatus">Status</label>
+                        <select id="tenderStatus" name="status" required>
+                            <option value="open">Open</option>
+                            <option value="active">Active</option>
+                            <option value="closing soon">Closing Soon</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="tenderFile">Document</label>
+                        <input type="file" id="tenderFile" name="file" accept=".pdf,.doc,.docx,.txt,image/*">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="tenderDescription">Description</label>
+                    <textarea id="tenderDescription" name="description" rows="4" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" onclick="closeTenderModal()" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Tender</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
